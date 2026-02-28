@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, StyleSheet, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors, BorderRadius, Typography } from '../theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Colors, Typography } from '../theme';
 
 import DashboardHomeScreen from '../screens/DashboardHomeScreen';
 import DriversManagementScreen from '../screens/DriversManagementScreen';
@@ -68,6 +69,10 @@ const TAB_CONFIG = [
 ];
 
 const MainNavigator = () => {
+    const insets = useSafeAreaInsets();
+    const bottomInset = Math.max(insets.bottom, Platform.OS === 'ios' ? 8 : 10);
+    const tabHeight = (Platform.OS === 'ios' ? 58 : 56) + bottomInset;
+
     return (
         <Tab.Navigator
             screenOptions={({ route }) => {
@@ -75,15 +80,19 @@ const MainNavigator = () => {
                 return {
                     headerShown: false,
                     tabBarShowLabel: true,
+                    tabBarHideOnKeyboard: true,
                     tabBarActiveTintColor: Colors.primary,
                     tabBarInactiveTintColor: Colors.textTertiary,
                     tabBarStyle: {
                         backgroundColor: Colors.surface,
                         borderTopColor: Colors.border,
                         borderTopWidth: 1,
-                        paddingBottom: Platform.OS === 'ios' ? 8 : 4,
+                        paddingBottom: bottomInset,
                         paddingTop: 6,
-                        height: Platform.OS === 'ios' ? 80 : 62,
+                        height: tabHeight,
+                    },
+                    tabBarItemStyle: {
+                        paddingVertical: 2,
                     },
                     tabBarLabelStyle: {
                         ...Typography.micro,

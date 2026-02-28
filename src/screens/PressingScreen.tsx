@@ -61,6 +61,7 @@ const PressingScreen = () => {
                 gradient={['#064E3B', '#065F46']}
                 iconColor="#34D399"
                 valueColor="#34D399"
+                style={styles.kpiCard}
               />
               <KPICard
                 title="Tickets vendus"
@@ -69,6 +70,7 @@ const PressingScreen = () => {
                 gradient={['#1E1B4B', '#3730A3']}
                 iconColor="#818CF8"
                 valueColor="#818CF8"
+                style={styles.kpiCard}
               />
               <KPICard
                 title="En cours"
@@ -77,6 +79,7 @@ const PressingScreen = () => {
                 gradient={['#2D1B69', '#4C1D95']}
                 iconColor="#A78BFA"
                 valueColor="#A78BFA"
+                style={styles.kpiCard}
               />
               <KPICard
                 title="Codes invalides"
@@ -85,6 +88,7 @@ const PressingScreen = () => {
                 gradient={['#450A0A', '#7F1D1D']}
                 iconColor="#FCA5A5"
                 valueColor="#FCA5A5"
+                style={styles.kpiCard}
               />
               <KPICard
                 title="Delai validation"
@@ -93,6 +97,7 @@ const PressingScreen = () => {
                 gradient={['#1E3A5F', '#1D4ED8']}
                 iconColor="#93C5FD"
                 valueColor="#93C5FD"
+                style={styles.kpiCard}
               />
             </View>
 
@@ -154,8 +159,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     paddingHorizontal: Spacing.lg,
-    gap: Spacing.md,
+    justifyContent: 'space-between',
+    rowGap: Spacing.md,
     marginBottom: Spacing.xl,
+  },
+  kpiCard: {
+    width: '48.5%',
   },
   list: { paddingBottom: Spacing.xxxl },
   empty: { alignItems: 'center', padding: Spacing.xxxl, gap: Spacing.md },

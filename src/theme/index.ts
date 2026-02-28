@@ -1,4 +1,4 @@
-export const Colors = {
+export const DarkColors = {
     // Brand
     primary: '#FF6B00',
     primaryLight: '#FF8C38',
@@ -47,6 +47,59 @@ export const Colors = {
         avgTime: ['#1E1B4B', '#4338CA'] as const,
     },
 } as const;
+
+export const LightColors = {
+    // Brand
+    primary: '#F97316',
+    primaryLight: '#FB923C',
+    primaryDark: '#C2410C',
+    primarySurface: 'rgba(249,115,22,0.12)',
+
+    // Status colors
+    success: '#16A34A',
+    successSurface: 'rgba(22,163,74,0.12)',
+    warning: '#D97706',
+    warningSurface: 'rgba(217,119,6,0.12)',
+    danger: '#DC2626',
+    dangerSurface: 'rgba(220,38,38,0.12)',
+    info: '#2563EB',
+    infoSurface: 'rgba(37,99,235,0.12)',
+
+    // Light theme
+    background: '#F7F8FB',
+    surface: '#FFFFFF',
+    surfaceElevated: '#EEF1F7',
+    border: '#DCE3EE',
+    borderLight: 'rgba(15,23,42,0.06)',
+
+    // Text
+    textPrimary: '#0F172A',
+    textSecondary: '#334155',
+    textTertiary: '#64748B',
+    textInverse: '#FFFFFF',
+
+    // Gradients (use as array)
+    gradientPrimary: ['#F97316', '#FB923C'] as const,
+    gradientDark: ['#FFFFFF', '#EEF1F7'] as const,
+    gradientBlue: ['#DBEAFE', '#60A5FA'] as const,
+    gradientGreen: ['#DCFCE7', '#4ADE80'] as const,
+    gradientPurple: ['#EDE9FE', '#A78BFA'] as const,
+
+    // Card per KPI type
+    kpiGradients: {
+        disponible: ['#FFFFFF', '#EEF1F7'] as const,
+        en_attente: ['#FEF3C7', '#FDE68A'] as const,
+        en_cours: ['#DBEAFE', '#BFDBFE'] as const,
+        terminee: ['#DCFCE7', '#BBF7D0'] as const,
+        revenue: ['#FFEDD5', '#FED7AA'] as const,
+        commission: ['#FCE7F3', '#FBCFE8'] as const,
+        acceptance: ['#CCFBF1', '#99F6E4'] as const,
+        avgTime: ['#EDE9FE', '#DDD6FE'] as const,
+    },
+} as const;
+
+export type AppColors = typeof DarkColors | typeof LightColors;
+export const Colors: AppColors = DarkColors;
 
 export const Spacing = {
     xs: 4,

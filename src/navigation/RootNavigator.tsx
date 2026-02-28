@@ -5,6 +5,7 @@ import LoginScreen from '../screens/LoginScreen';
 import MainNavigator from './MainNavigator';
 import { useAuthStore } from '../store/authStore';
 import { Colors } from '../theme';
+import ProtectedRoute from './ProtectedRoute';
 
 export type RootStackParamList = {
   Login: undefined;
@@ -12,6 +13,12 @@ export type RootStackParamList = {
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
+const AdminAppScreen = () => (
+  <ProtectedRoute fallback={<LoginScreen />}>
+    <MainNavigator />
+  </ProtectedRoute>
+);
 
 const RootNavigator = () => {
   const status = useAuthStore((state) => state.status);
@@ -32,7 +39,7 @@ const RootNavigator = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {status === 'authenticated' ? (
-        <Stack.Screen name="App" component={MainNavigator} />
+        <Stack.Screen name="App" component={AdminAppScreen} />
       ) : (
         <Stack.Screen name="Login" component={LoginScreen} />
       )}

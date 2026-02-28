@@ -45,14 +45,13 @@ export const configureApiAuth = (handlers: {
 
 client.interceptors.request.use((config) => {
   const token = getAccessToken();
-  config.headers = {
-    ...config.headers,
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  };
+  const headers = (config.headers ?? {}) as Record<string, string>;
+  headers.Accept = 'application/json';
+  headers['Content-Type'] = 'application/json';
   if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+    headers.Authorization = `Bearer ${token}`;
   }
+  config.headers = headers as InternalAxiosRequestConfig['headers'];
   return config;
 });
 
@@ -75,10 +74,9 @@ client.interceptors.response.use(
 
       const newToken = await refreshPromise;
       if (newToken) {
-        original.headers = {
-          ...original.headers,
-          Authorization: `Bearer ${newToken}`,
-        };
+        const headers = (original.headers ?? {}) as Record<string, string>;
+        headers.Authorization = `Bearer ${newToken}`;
+        original.headers = headers as InternalAxiosRequestConfig['headers'];
         return client.request(original);
       }
 

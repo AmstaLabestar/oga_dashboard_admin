@@ -18,8 +18,8 @@ export const pressingService = {
 
         const total = todayTickets.length;
         const valide = todayTickets.filter((t) => t.status === 'valide').length;
-        const invalide = tickets.filter((t) => t.status === 'invalide').length;
-        const en_attente = tickets.filter((t) => t.status === 'en_attente').length;
+        const invalide = todayTickets.filter((t) => t.status === 'invalide').length;
+        const en_attente = todayTickets.filter((t) => t.status === 'en_attente').length;
 
         const validationRate = total === 0 ? 0 : Math.round((valide / total) * 100);
 

@@ -35,7 +35,7 @@ const AnalyticsScreen = () => {
         const maxByHour = Math.max(...byHour, 1);
 
         // Driver stats
-        const topDrivers = mockDrivers
+        const topDrivers = [...mockDrivers]
             .sort((a, b) => b.totalCourses - a.totalCourses)
             .slice(0, 5);
 

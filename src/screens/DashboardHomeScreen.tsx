@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useIsFocused } from '@react-navigation/native';
 import { useCourses } from '../hooks/useCourses';
 import { useLiveUpdate } from '../hooks/useLiveUpdate';
 import KPICard from '../components/KPICard';
@@ -16,13 +17,14 @@ import { Colors, Spacing, BorderRadius, Typography } from '../theme';
 
 const DashboardHomeScreen = () => {
     const { kpis, isKPILoading, refreshKPIs } = useCourses();
+    const isFocused = useIsFocused();
 
     // Live update every 5 seconds
     const handleLiveRefresh = useCallback(() => {
         refreshKPIs();
     }, [refreshKPIs]);
 
-    useLiveUpdate(handleLiveRefresh, 5000);
+    useLiveUpdate(handleLiveRefresh, 5000, isFocused);
 
     const formatCFA = (n: number) =>
         n >= 1000 ? `${(n / 1000).toFixed(0)}k F` : `${n} F`;

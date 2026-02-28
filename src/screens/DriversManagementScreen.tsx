@@ -14,7 +14,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useIsFocused } from '@react-navigation/native';
 import { useDrivers } from '../hooks/useDrivers';
 import { useLiveUpdate } from '../hooks/useLiveUpdate';
-import { selectDriverStats, useDriversStore } from '../store/driversStore';
 import DriverCard from '../components/DriverCard';
 import ConfirmModal from '../components/ConfirmModal';
 import SkeletonLoader from '../components/SkeletonLoader';
@@ -25,7 +24,15 @@ const ITEM_HEIGHT = 200;
 
 const DriversManagementScreen = () => {
   const { drivers, isLoading, isToggling, error, handleToggle, setFilters, refresh, clearError } = useDrivers();
-  const stats = useDriversStore(selectDriverStats);
+  const stats = useMemo(
+    () => ({
+      total: drivers.length,
+      active: drivers.filter((driver) => driver.status === DriverStatus.ACTIF).length,
+      inactive: drivers.filter((driver) => driver.status === DriverStatus.DESACTIVE).length,
+      withActiveCourse: drivers.filter((driver) => driver.activeCourseId !== null).length,
+    }),
+    [drivers]
+  );
   const isFocused = useIsFocused();
 
   const [pendingToggleId, setPendingToggleId] = useState<string | null>(null);

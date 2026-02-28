@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
 import { DarkTheme, DefaultTheme, Theme } from '@react-navigation/native';
-import { AppColors, DarkColors, LightColors } from './index';
+import { AppColors, Colors, resolveColors } from './index';
 
 type ThemeMode = 'dark' | 'light';
 
@@ -13,19 +13,19 @@ interface AppThemeContextValue {
 }
 
 const ThemeContext = createContext<AppThemeContextValue>({
-  mode: 'dark',
-  isDark: true,
-  colors: DarkColors,
+  mode: 'light',
+  isDark: false,
+  colors: Colors,
   navigationTheme: {
-    ...DarkTheme,
+    ...DefaultTheme,
     colors: {
-      ...DarkTheme.colors,
-      primary: DarkColors.primary,
-      background: DarkColors.background,
-      card: DarkColors.surface,
-      text: DarkColors.textPrimary,
-      border: DarkColors.border,
-      notification: DarkColors.primary,
+      ...DefaultTheme.colors,
+      primary: Colors.primary,
+      background: Colors.background,
+      card: Colors.surface,
+      text: Colors.textPrimary,
+      border: Colors.border,
+      notification: Colors.primary,
     },
   },
 });
@@ -34,7 +34,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const colorScheme = useColorScheme();
   const mode: ThemeMode = colorScheme === 'light' ? 'light' : 'dark';
   const isDark = mode === 'dark';
-  const colors = isDark ? DarkColors : LightColors;
+  const colors = resolveColors(colorScheme);
 
   const navigationTheme = useMemo<Theme>(() => {
     const base = isDark ? DarkTheme : DefaultTheme;

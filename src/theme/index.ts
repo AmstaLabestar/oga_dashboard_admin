@@ -1,3 +1,5 @@
+import { Appearance, ColorSchemeName } from 'react-native';
+
 export const DarkColors = {
     // Brand
     primary: '#FF6B00',
@@ -99,7 +101,11 @@ export const LightColors = {
 } as const;
 
 export type AppColors = typeof DarkColors | typeof LightColors;
-export const Colors: AppColors = DarkColors;
+
+export const resolveColors = (scheme: ColorSchemeName | null | undefined): AppColors =>
+    scheme === 'light' ? LightColors : DarkColors;
+
+export const Colors: AppColors = resolveColors(Appearance.getColorScheme());
 
 export const Spacing = {
     xs: 4,
